@@ -108,11 +108,14 @@ $("authForm").addEventListener("submit",async ev=>{
     if(!instSnap.exists())throw new Error("Institute Code not found. Check the code shared by your teacher.");
     const cred=await createUserWithEmailAndPassword(auth,email,password);
     try{
-     const sq=query(collection(db,"institutes",instSnap.id,"students"),where("studentCode","==",sid),where("email","==",email));
-     const matches=await getDocs(sq);
-     if(matches.empty)throw new Error("Student ID and email do not match an institute student record. Ask your teacher to check your details.");
-     const studentDoc=matches.docs[0],sd=studentDoc.data();
-     await setDoc(doc(db,"users",cred.user.uid),{role:"student",name:sd.name||"Student",email,instituteId:instSnap.id,studentDocId:studentDoc.id,studentCode:sid,createdAt:serverTimestamp()});
+     // Student records are stored using studentCode as the document ID.
+     // Read one exact document instead of running a collection query during signup.
+     const studentRef=doc(db,"institutes",instSnap.id,"students",sid);
+     const studentSnap=await getDoc(studentRef);
+     if(!studentSnap.exists())throw new Error("Student ID not found. Check the exact Student ID shared by your teacher.");
+     const sd=studentSnap.data();
+     if(String(sd.email||"").trim().toLowerCase()!==email)throw new Error("The email does not match this Student ID. Ask your teacher to check the student record.");
+     await setDoc(doc(db,"users",cred.user.uid),{role:"student",name:sd.name||"Student",email,instituteId:instSnap.id,studentDocId:studentSnap.id,studentCode:sid,createdAt:serverTimestamp()});
     }catch(err){await cred.user.delete();throw err;}
    }
   }
