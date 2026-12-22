@@ -87,7 +87,7 @@ function updateAuthUI(){
 }
 function showAuth(){stopStudentListener();currentUser=null;profile=null;instituteId=null;$("app").classList.add("hidden");$("loading").classList.add("hidden");$("auth").classList.remove("hidden");role="teacher";$("teacherRole").classList.add("active");$("studentRole").classList.remove("active");showMode("register");}
 function stopStudentListener(){if(stopStudents){stopStudents();stopStudents=null;}if(stopTeachers){stopTeachers();stopTeachers=null;}}
-function friendlyError(e){const c=e?.code||"";if(c.includes("permission-denied"))return "Permission denied. Please check the Firestore rules below.";if(c.includes("email-already-in-use"))return "This email already has an account. Choose Login.";if(c.includes("invalid-credential"))return "Email or password is incorrect.";if(c.includes("weak-password"))return "Password must be at least 6 characters.";return e?.message||"Something went wrong. Please try again.";}
+function friendlyError(e){const c=e?.code||"";if(c.includes("permission-denied"))return "Firestore blocked this action. For Teacher Management, publish rules that allow the institute owner to access institutes/{instituteId}/teachers. The website cannot override Firestore security rules.";if(c.includes("email-already-in-use"))return "This email already has an account. Choose Login.";if(c.includes("invalid-credential"))return "Email or password is incorrect.";if(c.includes("weak-password"))return "Password must be at least 6 characters.";return e?.message||"Something went wrong. Please try again.";}
 function studentAuthEmail(code,sid){
  const cleanCode=String(code).trim().toLowerCase().replace(/[^a-z0-9]/g,"");
  const cleanId=String(sid).trim().toLowerCase().replace(/[^a-z0-9]/g,"");
