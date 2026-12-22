@@ -183,20 +183,20 @@ function teacherPage(){
 }
 function renderTeacherRows(){
  const host=$("teacherTable");if(!host)return;const term=($("teacherSearch")?.value||"").toLowerCase();
- const rows=teachers.filter(t=>[t.name,t.subject,t.phone,t.email,t.teacherCode].some(v=>String(v||"").toLowerCase().includes(term)));
+ const rows=teachers.filter(t=>[t.name,t.subject,t.phone].some(v=>String(v||"").toLowerCase().includes(term)));
  if(!rows.length){host.innerHTML='<div class="empty">No teachers found. Add your first teacher.</div>';return;}
- host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Teacher</th><th>Subject</th><th>Phone</th><th>Actions</th></tr></thead><tbody>${rows.map(t=>`<tr><td><b>${esc(t.name)}</b><div class="small muted">${esc(t.email||"")}</div></td><td>${esc(t.subject||"—")}</td><td>${esc(t.phone||"—")}</td><td><div class="actions"><button class="mini" data-tedit="${esc(t.id)}">Edit</button><button class="mini" data-tdelete="${esc(t.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`;
+ host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Teacher</th><th>Subject</th><th>Phone</th><th>Actions</th></tr></thead><tbody>${rows.map(t=>`<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.subject||"—")}</td><td>${esc(t.phone||"—")}</td><td><div class="actions"><button class="mini" data-tedit="${esc(t.id)}">Edit</button><button class="mini" data-tdelete="${esc(t.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`;
  host.querySelectorAll("[data-tedit]").forEach(b=>b.onclick=()=>openTeacherForm(b.dataset.tedit));host.querySelectorAll("[data-tdelete]").forEach(b=>b.onclick=()=>removeTeacher(b.dataset.tdelete));
 }
 function openTeacherForm(id){
  editingTeacherId=id||null;const t=teachers.find(x=>x.id===id)||{};
- $("modalRoot").innerHTML=`<div class="modal-back" id="teacherModalBack"><div class="modal"><div class="modal-head"><h2>${id?"Edit Teacher":"Add Teacher"}</h2><button class="close" id="closeTeacherModal" type="button">Back to Teachers</button></div><form id="teacherForm"><div class="field"><label>Teacher Name *</label><input id="tName" required value="${esc(t.name)}"></div><div class="form-grid"><div class="field"><label>Subject / Specialisation</label><input id="tSubject" value="${esc(t.subject)}" placeholder="e.g. Mathematics"></div><div class="field"><label>Phone</label><input id="tPhone" type="tel" value="${esc(t.phone)}"></div></div><div class="field"><label>Email (optional)</label><input id="tEmail" type="email" value="${esc(t.email)}"></div><div class="field"><label>Notes</label><textarea id="tNotes" rows="3">${esc(t.notes)}</textarea></div><div id="teacherFormError" class="message"></div><button class="btn full" id="saveTeacher" type="submit">${id?"Save Changes":"Save Teacher"}</button></form></div></div>`;
+ $("modalRoot").innerHTML=`<div class="modal-back" id="teacherModalBack"><div class="modal"><div class="modal-head"><h2>${id?"Edit Teacher":"Add Teacher"}</h2><button class="close" id="closeTeacherModal" type="button">Back to Teachers</button></div><form id="teacherForm"><div class="field"><label>Teacher Name *</label><input id="tName" required value="${esc(t.name)}"></div><div class="field"><label>Work / Subject</label><input id="tSubject" value="${esc(t.subject)}" placeholder="e.g. Mathematics"></div><div class="field"><label>Phone Number</label><input id="tPhone" type="tel" value="${esc(t.phone)}" placeholder="Teacher phone number"></div><div id="teacherFormError" class="message"></div><button class="btn full" id="saveTeacher" type="submit">${id?"Save Changes":"Save Teacher"}</button></form></div></div>`;
  $("closeTeacherModal").onclick=closeTeacherForm;$("teacherModalBack").onclick=e=>{if(e.target.id==="teacherModalBack")closeTeacherForm();};$("teacherForm").onsubmit=saveTeacher;
 }
 function closeTeacherForm(){editingTeacherId=null;$("modalRoot").innerHTML="";if(activePage==="teachers")renderTeacherRows();}
 async function saveTeacher(e){
  e.preventDefault();const btn=$("saveTeacher"),err=$("teacherFormError");btn.disabled=true;err.textContent="Saving…";err.className="message";
- try{const name=$("tName").value.trim();if(!name)throw new Error("Teacher name is required.");const payload={name,subject:$("tSubject").value.trim(),phone:$("tPhone").value.trim(),email:$("tEmail").value.trim().toLowerCase(),notes:$("tNotes").value.trim(),updatedAt:serverTimestamp()};
+ try{const name=$("tName").value.trim();if(!name)throw new Error("Teacher name is required.");const payload={name,subject:$("tSubject").value.trim(),phone:$("tPhone").value.trim(),updatedAt:serverTimestamp()};
   if(editingTeacherId)await updateDoc(doc(db,"institutes",instituteId,"teachers",editingTeacherId),payload);else{payload.createdAt=serverTimestamp();await addDoc(collection(db,"institutes",instituteId,"teachers"),payload);}closeTeacherForm();appMessage("Teacher saved successfully.","ok");
  }catch(ex){err.className="message error";err.textContent=friendlyError(ex);}finally{if($("saveTeacher"))$("saveTeacher").disabled=false;}
 }
@@ -251,4 +251,4 @@ async function studentPageView(page){
 window.navigate=navigate;
 </script>
 </body>
-</html> 
+</html>
