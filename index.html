@@ -3,541 +3,596 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09070f">
 <title>CLASSFLOW</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#09070f;
-  --panel:#15101f;
-  --panel2:#1d162b;
-  --purple:#963cff;
-  --purple2:#7025d9;
-  --text:#f7f3ff;
-  --muted:#9b91aa;
-  --border:#30243e;
-  --red:#ff365b;
+:root{
+--bg:#09070f;
+--panel:#15101f;
+--panel2:#1d162b;
+--purple:#963cff;
+--purple2:#7025d9;
+--text:#f7f3ff;
+--muted:#9b91aa;
+--border:#30243e;
+--red:#ff365b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Manrope,sans-serif;
-  min-height:100vh;
-}
+body{background:var(--bg);color:var(--text);font-family:Manrope,sans-serif;min-height:100vh}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-#app{min-height:100vh}
-.auth-wrap{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  background:
-  radial-gradient(ellipse at 50% 0%,#32134c 0%,transparent 55%),
-  var(--bg);
-}
-.auth-card{
-  width:100%;
-  max-width:430px;
-  background:rgba(21,16,31,.96);
-  border:1px solid var(--border);
-  border-radius:24px;
-  padding:30px;
-  box-shadow:0 25px 90px #0008;
-}
-.brand{
-  font-family:Outfit,sans-serif;
-  font-size:29px;
-  font-weight:800;
-  letter-spacing:-1px;
-}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,#32134c,transparent 55%),var(--bg)}
+.auth-card{width:100%;max-width:430px;background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:28px}
+.brand{font-family:Outfit,sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px}
 .brand span{color:var(--purple)}
-.sub{
-  color:var(--muted);
-  font-size:13px;
-  margin-top:7px;
-  margin-bottom:26px;
+.sub{color:var(--muted);font-size:13px;margin:7px 0 25px}
+.tabs{display:flex;background:#0e0a16;padding:4px;border-radius:11px;margin-bottom:22px}
+.tabs button{flex:1;border:0;padding:11px;border-radius:8px;background:transparent;color:var(--muted);font-weight:700}
+.tabs button.active{background:var(--panel2);color:white}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:#c9bfd5;font-weight:700;margin-bottom:7px}
+.field input,.field select,.search{
+width:100%;background:#0e0a16;border:1px solid var(--border);border-radius:10px;color:white;padding:13px;outline:none
 }
-.tabs{
-  display:flex;
-  background:#0e0a16;
-  border:1px solid var(--border);
-  padding:4px;
-  border-radius:12px;
-  margin-bottom:23px;
-}
-.tabs button{
-  flex:1;
-  border:0;
-  padding:11px;
-  border-radius:9px;
-  color:var(--muted);
-  background:transparent;
-  font-weight:700;
-}
-.tabs button.active{
-  background:var(--panel2);
-  color:white;
-}
-.field{margin-bottom:15px}
-.field label{
-  display:block;
-  color:#c9bfd5;
-  font-size:12px;
-  font-weight:700;
-  margin-bottom:8px;
-}
-.field input,.field select{
-  width:100%;
-  background:#0e0a16;
-  border:1px solid var(--border);
-  border-radius:11px;
-  color:white;
-  padding:14px;
-  outline:none;
-}
-.field input:focus,.field select:focus{
-  border-color:var(--purple);
-}
-.field select option{background:#15101f}
-.primary{
-  width:100%;
-  border:0;
-  background:linear-gradient(110deg,var(--purple2),var(--purple));
-  color:white;
-  border-radius:11px;
-  padding:14px;
-  font-weight:800;
-  margin-top:8px;
-}
-.primary:disabled{opacity:.6;cursor:wait}
-.message{
-  font-size:12px;
-  margin-top:15px;
-  line-height:1.5;
-  color:#ff8ca0;
-}
+.field input:focus,.field select:focus,.search:focus{border-color:var(--purple)}
+.primary{border:0;background:linear-gradient(110deg,var(--purple2),var(--purple));color:white;border-radius:10px;padding:13px 17px;font-weight:800}
+.full{width:100%}
+.message{font-size:12px;color:#ff8ca0;margin-top:13px;line-height:1.5}
 .message.success{color:#9de5b3}
-.dashboard{min-height:100vh}
-.topbar{
-  height:72px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 5%;
-  background:#100b18;
-}
-.topbar .brand{font-size:24px}
-.logout{
-  border:1px solid var(--border);
-  background:var(--panel);
-  color:white;
-  border-radius:9px;
-  padding:10px 16px;
-  font-size:12px;
-  font-weight:700;
-}
-.main{
-  max-width:1100px;
-  margin:auto;
-  padding:38px 22px;
-}
-.welcome{
-  font-family:Outfit,sans-serif;
-  font-size:30px;
-  font-weight:700;
-}
-.muted{color:var(--muted)}
-.workspace{
-  margin-top:24px;
-  background:linear-gradient(130deg,#211332,#15101f 70%);
-  border:1px solid #42275b;
-  border-radius:20px;
-  padding:25px;
-}
-.workspace small{
-  color:#c5a2e8;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-.workspace h2{
-  font-family:Outfit,sans-serif;
-  font-size:25px;
-  margin-top:9px;
-}
-.workspace p{
-  color:var(--muted);
-  font-size:13px;
-  margin-top:7px;
-}
-.section-title{
-  font-family:Outfit,sans-serif;
-  font-size:20px;
-  margin:32px 0 15px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
-.module{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:20px;
-  min-height:120px;
-}
-.module h3{font-size:15px;margin-bottom:8px}
+.topbar{height:70px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#100b18;position:sticky;top:0;z-index:5}
+.topbar .brand{font-size:23px}
+.logout,.secondary{border:1px solid var(--border);background:var(--panel);color:white;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700}
+.main{max-width:1100px;margin:auto;padding:35px 20px}
+.welcome{font-family:Outfit,sans-serif;font-size:29px}
+.muted{color:var(--muted);font-size:13px}
+.workspace{margin-top:22px;background:linear-gradient(130deg,#211332,#15101f 70%);border:1px solid #42275b;border-radius:18px;padding:23px}
+.workspace small{color:#c5a2e8;font-weight:700;letter-spacing:1px}
+.workspace h2{font-family:Outfit,sans-serif;font-size:24px;margin-top:8px}
+.workspace p{color:var(--muted);font-size:12px;margin-top:6px}
+.section-title{font-family:Outfit,sans-serif;font-size:20px;margin:29px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.module{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px;min-height:115px}
+.module h3{font-size:14px;margin-bottom:7px}
 .module p{font-size:12px;color:var(--muted);line-height:1.5}
-.coming{
-  display:inline-block;
-  font-size:10px;
-  color:#c9a5f4;
-  background:#352047;
-  border-radius:5px;
-  padding:4px 7px;
-  margin-top:12px;
-}
-.footer{
-  color:#746b80;
-  text-align:center;
-  font-size:11px;
-  padding:30px 10px;
-}
+.coming{display:inline-block;font-size:10px;color:#c9a5f4;background:#352047;border-radius:5px;padding:4px 7px;margin-top:12px}
+.module-button{width:100%;text-align:left;color:inherit}
+.module-button:hover{border-color:var(--purple)}
+.student-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.student-head h2{font-family:Outfit;font-size:25px}
+.student-tools{display:flex;gap:10px;margin-bottom:17px}
+.student-tools .search{flex:1;min-width:0}
+.student-list{display:grid;gap:10px}
+.student-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.student-info{min-width:0}
+.student-info h3{font-size:14px;overflow-wrap:anywhere}
+.student-info p{font-size:11px;color:var(--muted);margin-top:5px}
+.student-actions{display:flex;gap:7px;flex-wrap:wrap}
+.small-btn{border:1px solid var(--border);background:var(--panel2);color:white;padding:8px 10px;border-radius:8px;font-size:11px}
+.delete-btn{color:#ff8499}
+.empty{padding:35px 15px;text-align:center;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:13px}
+.modal-bg{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:15px;z-index:10}
+.modal{width:100%;max-width:450px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:23px;max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h2{font-family:Outfit;font-size:21px}
+.close{border:0;background:transparent;color:white;font-size:23px}
+.modal-actions{display:flex;gap:10px;margin-top:15px}
+.modal-actions button{flex:1}
+.profile-box{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;margin-top:20px}
+.profile-box h2{font-family:Outfit;font-size:24px;margin-bottom:8px}
+.detail{padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}
+.detail span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.back{margin-bottom:15px}
+.footer{text-align:center;color:#746b80;font-size:11px;padding:30px}
 @media(max-width:650px){
-  .auth-card{padding:23px}
-  .grid{grid-template-columns:1fr 1fr}
-  .main{padding:28px 16px}
-  .welcome{font-size:25px}
+.grid{grid-template-columns:1fr 1fr}
+.main{padding:26px 15px}
+.welcome{font-size:25px}
+.student-card{align-items:flex-start}
 }
-@media(max-width:390px){
-  .grid{grid-template-columns:1fr}
-}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
+
 <div id="app">
 
 <section id="authScreen" class="auth-wrap">
-  <div class="auth-card">
-    <div class="brand">CLASS<span>FLOW</span></div>
-    <p class="sub">Coaching and tuition management</p>
+<div class="auth-card">
+<div class="brand">CLASS<span>FLOW</span></div>
+<p class="sub">Coaching and tuition management</p>
 
-    <div class="tabs">
-      <button id="loginTab" class="active" onclick="showMode('login')">Login</button>
-      <button id="registerTab" onclick="showMode('register')">Create account</button>
-    </div>
+<div class="tabs">
+<button id="loginTab" class="active" onclick="showMode('login')">Login</button>
+<button id="registerTab" onclick="showMode('register')">Create account</button>
+</div>
 
-    <form id="authForm">
-      <div id="nameField" class="field hidden">
-        <label>Your name</label>
-        <input id="name" type="text" autocomplete="name" placeholder="Enter your name">
-      </div>
-
-      <div id="workspaceField" class="field hidden">
-        <label>Coaching / Tuition name</label>
-        <input id="workspaceName" type="text" placeholder="Enter institute name">
-      </div>
-
-      <div id="typeField" class="field hidden">
-        <label>Workspace type</label>
-        <select id="workspaceType">
-          <option value="Coaching Centre">Coaching Centre</option>
-          <option value="Private Tuition">Private Tuition</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Email address</label>
-        <input id="email" type="email" autocomplete="email" placeholder="Enter email" required>
-      </div>
-
-      <div class="field">
-        <label>Password</label>
-        <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Minimum 6 characters" required>
-      </div>
-
-      <button id="submitBtn" class="primary" type="submit">Login</button>
-      <p id="message" class="message"></p>
-    </form>
-  </div>
+<form id="authForm">
+<div id="nameField" class="field hidden">
+<label>Your name</label>
+<input id="name" autocomplete="name">
+</div>
+<div id="workspaceField" class="field hidden">
+<label>Coaching / Tuition name</label>
+<input id="workspaceName">
+</div>
+<div id="typeField" class="field hidden">
+<label>Workspace type</label>
+<select id="workspaceType">
+<option>Coaching Centre</option>
+<option>Private Tuition</option>
+</select>
+</div>
+<div class="field">
+<label>Email address</label>
+<input id="email" type="email" autocomplete="email" required>
+</div>
+<div class="field">
+<label>Password</label>
+<input id="password" type="password" minlength="6" autocomplete="current-password" required>
+</div>
+<button id="submitBtn" class="primary full">Login</button>
+<p id="message" class="message"></p>
+</form>
+</div>
 </section>
 
-<section id="dashboard" class="dashboard hidden">
-  <header class="topbar">
-    <div class="brand">CLASS<span>FLOW</span></div>
-    <button class="logout" id="logoutBtn">LOG OUT</button>
-  </header>
+<section id="dashboard" class="hidden">
+<header class="topbar">
+<div class="brand">CLASS<span>FLOW</span></div>
+<button class="logout" id="logoutBtn">LOG OUT</button>
+</header>
 
-  <main class="main">
-    <h1 class="welcome">Welcome, <span id="ownerName">Owner</span></h1>
-    <p class="muted" style="font-size:13px;margin-top:7px">
-      Your management workspace
-    </p>
+<main class="main">
+<section id="homePage">
+<h1 class="welcome">Welcome, <span id="ownerName">Owner</span></h1>
+<p class="muted" style="margin-top:7px">Your management workspace</p>
 
-    <div class="workspace">
-      <small id="workspaceTypeLabel">WORKSPACE</small>
-      <h2 id="workspaceTitle">Your Institute</h2>
-      <p id="workspaceEmail"></p>
-    </div>
+<div class="workspace">
+<small id="workspaceTypeLabel">WORKSPACE</small>
+<h2 id="workspaceTitle">Your Institute</h2>
+<p id="workspaceEmail"></p>
+</div>
 
-    <h2 class="section-title">Management</h2>
-
-    <div class="grid">
-      <div class="module">
-        <h3>Students</h3>
-        <p>Manage student information and records.</p>
-        <span class="coming">COMING NEXT</span>
-      </div>
-      <div class="module">
-        <h3>Teachers</h3>
-        <p>Manage your teaching staff.</p>
-        <span class="coming">COMING NEXT</span>
-      </div>
-      <div class="module">
-        <h3>Classes & Batches</h3>
-        <p>Organise classes and batches.</p>
-        <span class="coming">COMING NEXT</span>
-      </div>
-      <div class="module">
-        <h3>Attendance</h3>
-        <p>Track daily student attendance.</p>
-        <span class="coming">COMING NEXT</span>
-      </div>
-      <div class="module">
-        <h3>Homework</h3>
-        <p>Manage assignments and homework.</p>
-        <span class="coming">COMING NEXT</span>
-      </div>
-      <div class="module">
-        <h3>Exams & Results</h3>
-        <p>Manage tests, marks and results.</p>
-        <span class="coming">COMING NEXT</span>
-      </div>
-      <div class="module">
-        <h3>Fees</h3>
-        <p>Manage fees and payment records.</p>
-        <span class="coming">COMING NEXT</span>
-      </div>
-    </div>
-  </main>
-
-  <div class="footer">CLASSFLOW · Coaching Management</div>
+<h2 class="section-title">Management</h2>
+<div class="grid">
+<button class="module module-button" onclick="openStudents()">
+<h3>Students</h3>
+<p>Manage student information and records.</p>
+<span class="coming">OPEN MANAGEMENT</span>
+</button>
+<div class="module"><h3>Teachers</h3><p>Manage your teaching staff.</p><span class="coming">COMING NEXT</span></div>
+<div class="module"><h3>Classes & Batches</h3><p>Organise classes and batches.</p><span class="coming">COMING NEXT</span></div>
+<div class="module"><h3>Attendance</h3><p>Track daily student attendance.</p><span class="coming">COMING NEXT</span></div>
+<div class="module"><h3>Homework</h3><p>Manage assignments and homework.</p><span class="coming">COMING NEXT</span></div>
+<div class="module"><h3>Exams & Results</h3><p>Manage tests and results.</p><span class="coming">COMING NEXT</span></div>
+<div class="module"><h3>Fees</h3><p>Manage fees and payment records.</p><span class="coming">COMING NEXT</span></div>
+<div class="module"><h3>Subscription</h3><p>Manage your CLASSFLOW plan.</p><span class="coming">COMING NEXT</span></div>
+</div>
 </section>
 
+<section id="studentsPage" class="hidden">
+<button class="secondary back" onclick="showPage('homePage')">← Dashboard</button>
+<div class="student-head">
+<div>
+<h2>Students</h2>
+<p class="muted" id="studentCount">Loading students...</p>
+</div>
+<button class="primary" onclick="openStudentForm()">+ Add Student</button>
+</div>
+
+<div class="student-tools">
+<input class="search" id="studentSearch" placeholder="Search name, ID or class...">
+</div>
+<div id="studentList" class="student-list">
+<div class="empty">Loading students...</div>
+</div>
+</section>
+
+<section id="studentProfilePage" class="hidden">
+<button class="secondary back" onclick="showPage('studentsPage')">← Students</button>
+<div id="studentProfile"></div>
+</section>
+</main>
+<div class="footer">CLASSFLOW · Coaching Management</div>
+</section>
+</div>
+
+<div id="studentModal" class="modal-bg hidden">
+<div class="modal">
+<div class="modal-head">
+<h2 id="modalTitle">Add Student</h2>
+<button class="close" onclick="closeStudentForm()">×</button>
+</div>
+<form id="studentForm">
+<div class="field">
+<label>Student name *</label>
+<input id="studentName" required maxlength="80">
+</div>
+<div class="field">
+<label>Class / Grade *</label>
+<input id="studentClass" required maxlength="40" placeholder="Example: Class 9">
+</div>
+<div class="field">
+<label>Phone number</label>
+<input id="studentPhone" type="tel" maxlength="20">
+</div>
+<div class="field">
+<label>Email address</label>
+<input id="studentEmail" type="email" maxlength="120">
+</div>
+<div class="field">
+<label>Parent / Guardian name</label>
+<input id="guardianName" maxlength="80">
+</div>
+<div class="field">
+<label>Notes</label>
+<input id="studentNotes" maxlength="250">
+</div>
+<p id="studentFormMessage" class="message"></p>
+<div class="modal-actions">
+<button type="button" class="secondary" onclick="closeStudentForm()">Cancel</button>
+<button type="submit" class="primary" id="saveStudentBtn">Save Student</button>
+</div>
+</form>
+</div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
-  getAuth,
-  setPersistence,
-  browserLocalPersistence,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
+getAuth,setPersistence,browserLocalPersistence,
+createUserWithEmailAndPassword,signInWithEmailAndPassword,
+onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
-  getFirestore,
-  doc,
-  setDoc,
-  getDoc,
-  serverTimestamp
+getFirestore,doc,setDoc,getDoc,collection,addDoc,
+updateDoc,deleteDoc,onSnapshot,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyD3sZApx_WAT6G1McaUEyfbprsLVuVdLc4",
-  authDomain: "classflow-54069.firebaseapp.com",
-  projectId: "classflow-54069",
-  storageBucket: "classflow-54069.firebasestorage.app",
-  messagingSenderId: "465118221812",
-  appId: "1:465118221812:web:19e1464f61024be57815a1"
+const firebaseConfig={
+apiKey:"AIzaSyD3sZApx_WAT6G1McaUEyfbprsLVuVdLc4",
+authDomain:"classflow-54069.firebaseapp.com",
+projectId:"classflow-54069",
+storageBucket:"classflow-54069.firebasestorage.app",
+messagingSenderId:"465118221812",
+appId:"1:465118221812:web:19e1464f61024be57815a1"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
+let mode="login";
+let currentUser=null;
+let instituteId=null;
+let students=[];
+let editingStudentId=null;
+let unsubscribeStudents=null;
 
-let mode = "login";
+await setPersistence(auth,browserLocalPersistence);
 
-await setPersistence(auth, browserLocalPersistence);
-
-window.showMode = function(nextMode) {
-  mode = nextMode;
-  $("loginTab").classList.toggle("active", mode === "login");
-  $("registerTab").classList.toggle("active", mode === "register");
-
-  ["nameField","workspaceField","typeField"].forEach(id => {
-    $(id).classList.toggle("hidden", mode !== "register");
-  });
-
-  $("name").required = mode === "register";
-  $("workspaceName").required = mode === "register";
-  $("submitBtn").textContent =
-    mode === "login" ? "Login" : "Create account";
-
-  $("password").autocomplete =
-    mode === "login" ? "current-password" : "new-password";
-
-  $("message").textContent = "";
+window.showMode=function(next){
+mode=next;
+$("loginTab").classList.toggle("active",mode==="login");
+$("registerTab").classList.toggle("active",mode==="register");
+["nameField","workspaceField","typeField"].forEach(id=>{
+$(id).classList.toggle("hidden",mode!=="register");
+});
+$("name").required=mode==="register";
+$("workspaceName").required=mode==="register";
+$("submitBtn").textContent=mode==="login"?"Login":"Create account";
+$("password").autocomplete=mode==="login"?"current-password":"new-password";
+$("message").textContent="";
 };
 
-function showMessage(message, success = false) {
-  $("message").textContent = message;
-  $("message").className = success ? "message success" : "message";
+function authMessage(message,success=false){
+$("message").textContent=message;
+$("message").className=success?"message success":"message";
 }
 
-async function loadDashboard(user) {
-  const userSnap = await getDoc(doc(db, "users", user.uid));
-
-  if (!userSnap.exists()) {
-    throw new Error("User profile not found. Please contact support.");
-  }
-
-  const profile = userSnap.data();
-
-  if (!profile.instituteId) {
-    throw new Error("Workspace information is missing.");
-  }
-
-  const instituteSnap = await getDoc(
-    doc(db, "institutes", profile.instituteId)
-  );
-
-  if (!instituteSnap.exists()) {
-    throw new Error("Institute workspace not found.");
-  }
-
-  const institute = instituteSnap.data();
-
-  $("ownerName").textContent = profile.name || "Owner";
-  $("workspaceTitle").textContent =
-    institute.name || "Your Institute";
-  $("workspaceTypeLabel").textContent =
-    institute.type || "WORKSPACE";
-  $("workspaceEmail").textContent = user.email || "";
-
-  $("authScreen").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
+function showPage(id){
+["homePage","studentsPage","studentProfilePage"].forEach(page=>{
+$(page).classList.toggle("hidden",page!==id);
+});
 }
 
-$("authForm").addEventListener("submit", async event => {
-  event.preventDefault();
+async function loadDashboard(user){
+const snap=await getDoc(doc(db,"users",user.uid));
+if(!snap.exists())throw new Error("User profile not found.");
+const profile=snap.data();
+if(!profile.instituteId)throw new Error("Workspace information missing.");
 
-  const btn = $("submitBtn");
-  btn.disabled = true;
-  btn.textContent = "Please wait...";
-  showMessage("");
+const instituteSnap=await getDoc(doc(db,"institutes",profile.instituteId));
+if(!instituteSnap.exists())throw new Error("Institute not found.");
 
-  const email = $("email").value.trim();
-  const password = $("password").value;
+const institute=instituteSnap.data();
+currentUser=user;
+instituteId=profile.instituteId;
 
-  try {
-    if (mode === "register") {
-      const name = $("name").value.trim();
-      const workspaceName = $("workspaceName").value.trim();
-      const workspaceType = $("workspaceType").value;
+$("ownerName").textContent=profile.name||"Owner";
+$("workspaceTitle").textContent=institute.name||"Your Institute";
+$("workspaceTypeLabel").textContent=institute.type||"WORKSPACE";
+$("workspaceEmail").textContent=user.email||"";
 
-      if (!name || !workspaceName) {
-        throw new Error("Please complete all required fields.");
-      }
+$("authScreen").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+showPage("homePage");
+}
 
-      const credential = await createUserWithEmailAndPassword(
-        auth, email, password
-      );
+$("authForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const btn=$("submitBtn");
+btn.disabled=true;
+btn.textContent="Please wait...";
+authMessage("");
 
-      const user = credential.user;
-      const instituteId = user.uid;
+try{
+const email=$("email").value.trim();
+const password=$("password").value;
 
-      await setDoc(doc(db, "institutes", instituteId), {
-        name: workspaceName,
-        type: workspaceType,
-        ownerUid: user.uid,
-        createdAt: serverTimestamp()
-      });
+if(mode==="register"){
+const name=$("name").value.trim();
+const workspaceName=$("workspaceName").value.trim();
+const workspaceType=$("workspaceType").value;
+if(!name||!workspaceName)throw new Error("Complete all required fields.");
 
-      await setDoc(doc(db, "users", user.uid), {
-        name,
-        email,
-        role: "owner",
-        instituteId,
-        createdAt: serverTimestamp()
-      });
+const credential=await createUserWithEmailAndPassword(auth,email,password);
+const user=credential.user;
+const newInstituteId=user.uid;
 
-      await loadDashboard(user);
-
-    } else {
-      const credential = await signInWithEmailAndPassword(
-        auth, email, password
-      );
-
-      await loadDashboard(credential.user);
-    }
-
-  } catch (error) {
-    console.error(error);
-
-    let message = error.message || "Something went wrong.";
-
-    if (error.code === "auth/email-already-in-use") {
-      message = "This email is already registered. Please login.";
-    } else if (error.code === "auth/invalid-email") {
-      message = "Please enter a valid email address.";
-    } else if (error.code === "auth/weak-password") {
-      message = "Password should be at least 6 characters.";
-    } else if (
-      error.code === "auth/invalid-credential" ||
-      error.code === "auth/user-not-found" ||
-      error.code === "auth/wrong-password"
-    ) {
-      message = "Incorrect email or password.";
-    } else if (error.code === "permission-denied") {
-      message = "Firestore permission denied. Check your security rules.";
-    }
-
-    showMessage(message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent =
-      mode === "login" ? "Login" : "Create account";
-  }
+await setDoc(doc(db,"institutes",newInstituteId),{
+name:workspaceName,
+type:workspaceType,
+ownerUid:user.uid,
+createdAt:serverTimestamp()
 });
 
-$("logoutBtn").addEventListener("click", async () => {
-  await signOut(auth);
+await setDoc(doc(db,"users",user.uid),{
+name,email,role:"owner",
+instituteId:newInstituteId,
+createdAt:serverTimestamp()
+});
+await loadDashboard(user);
+}else{
+const credential=await signInWithEmailAndPassword(auth,email,password);
+await loadDashboard(credential.user);
+}
+}catch(error){
+console.error(error);
+let msg=error.message;
+if(error.code==="auth/email-already-in-use")msg="Email already registered. Please login.";
+if(error.code==="auth/invalid-credential")msg="Incorrect email or password.";
+if(error.code==="auth/weak-password")msg="Password must be at least 6 characters.";
+if(error.code==="permission-denied")msg="Firestore permission denied.";
+authMessage(msg);
+}finally{
+btn.disabled=false;
+btn.textContent=mode==="login"?"Login":"Create account";
+}
 });
 
-onAuthStateChanged(auth, async user => {
-  if (!user) {
-    $("dashboard").classList.add("hidden");
-    $("authScreen").classList.remove("hidden");
-    return;
-  }
+function startStudentListener(){
+if(unsubscribeStudents)unsubscribeStudents();
 
-  try {
-    await loadDashboard(user);
-  } catch (error) {
-    console.error(error);
-    $("dashboard").classList.add("hidden");
-    $("authScreen").classList.remove("hidden");
-    showMessage(error.message || "Could not load your workspace.");
-  }
+const studentRef=collection(db,"institutes",instituteId,"students");
+unsubscribeStudents=onSnapshot(studentRef,snapshot=>{
+students=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+renderStudents();
+},error=>{
+console.error(error);
+$("studentList").innerHTML='<div class="empty">Unable to load students. Check Firestore Rules.</div>';
+});
+}
+
+window.openStudents=function(){
+showPage("studentsPage");
+startStudentListener();
+};
+
+function renderStudents(){
+const query=$("studentSearch").value.trim().toLowerCase();
+const filtered=students.filter(s=>
+[s.name,s.studentCode,s.className,s.phone,s.email]
+.some(v=>String(v||"").toLowerCase().includes(query))
+);
+
+$("studentCount").textContent=students.length+" students registered";
+if(!filtered.length){
+$("studentList").innerHTML='<div class="empty">'+(students.length?"No matching students found.":"No students added yet.")+'</div>';
+return;
+}
+
+$("studentList").innerHTML="";
+filtered.forEach(s=>{
+const card=document.createElement("div");
+card.className="student-card";
+
+const info=document.createElement("div");
+info.className="student-info";
+const name=document.createElement("h3");
+name.textContent=s.name||"Unnamed student";
+const detail=document.createElement("p");
+detail.textContent=(s.studentCode||"")+(s.className?" · "+s.className:"");
+info.append(name,detail);
+
+const actions=document.createElement("div");
+actions.className="student-actions";
+
+const view=document.createElement("button");
+view.className="small-btn";
+view.textContent="Profile";
+view.onclick=()=>openProfile(s.id);
+
+const edit=document.createElement("button");
+edit.className="small-btn";
+edit.textContent="Edit";
+edit.onclick=()=>openStudentForm(s.id);
+
+const remove=document.createElement("button");
+remove.className="small-btn delete-btn";
+remove.textContent="Delete";
+remove.onclick=()=>removeStudent(s.id);
+
+actions.append(view,edit,remove);
+card.append(info,actions);
+$("studentList").append(card);
+});
+}
+
+$("studentSearch").addEventListener("input",renderStudents);
+
+function createStudentCode(){
+const year=new Date().getFullYear();
+const random=String(Math.floor(100000+Math.random()*900000));
+return "CF"+year+"-"+random;
+}
+
+window.openStudentForm=function(id=null){
+editingStudentId=id;
+$("studentForm").reset();
+$("studentFormMessage").textContent="";
+$("modalTitle").textContent=id?"Edit Student":"Add Student";
+$("saveStudentBtn").textContent=id?"Update Student":"Save Student";
+
+if(id){
+const s=students.find(item=>item.id===id);
+if(!s)return;
+$("studentName").value=s.name||"";
+$("studentClass").value=s.className||"";
+$("studentPhone").value=s.phone||"";
+$("studentEmail").value=s.email||"";
+$("guardianName").value=s.guardianName||"";
+$("studentNotes").value=s.notes||"";
+}
+$("studentModal").classList.remove("hidden");
+};
+
+window.closeStudentForm=function(){
+$("studentModal").classList.add("hidden");
+editingStudentId=null;
+};
+
+$("studentForm").addEventListener("submit",async e=>{
+e.preventDefault();
+if(!instituteId||!currentUser)return;
+
+const btn=$("saveStudentBtn");
+btn.disabled=true;
+btn.textContent="Saving...";
+
+const data={
+name:$("studentName").value.trim(),
+className:$("studentClass").value.trim(),
+phone:$("studentPhone").value.trim(),
+email:$("studentEmail").value.trim(),
+guardianName:$("guardianName").value.trim(),
+notes:$("studentNotes").value.trim(),
+updatedAt:serverTimestamp()
+};
+
+try{
+if(editingStudentId){
+await updateDoc(doc(db,"institutes",instituteId,"students",editingStudentId),data);
+}else{
+data.studentCode=createStudentCode();
+data.createdAt=serverTimestamp();
+data.createdBy=currentUser.uid;
+await addDoc(collection(db,"institutes",instituteId,"students"),data);
+}
+closeStudentForm();
+}catch(error){
+console.error(error);
+$("studentFormMessage").textContent="Could not save student. Check your connection and Firestore Rules.";
+}finally{
+btn.disabled=false;
+btn.textContent=editingStudentId?"Update Student":"Save Student";
+}
+});
+
+async function removeStudent(id){
+const student=students.find(s=>s.id===id);
+if(!student)return;
+if(!confirm("Delete "+student.name+" from this institute?"))return;
+
+try{
+await deleteDoc(doc(db,"institutes",instituteId,"students",id));
+}catch(error){
+console.error(error);
+alert("Could not delete student. Check Firestore Rules.");
+}
+}
+
+function openProfile(id){
+const s=students.find(item=>item.id===id);
+if(!s)return;
+
+$("studentProfile").innerHTML="";
+const title=document.createElement("h2");
+title.textContent=s.name||"Student";
+const code=document.createElement("p");
+code.className="muted";
+code.textContent=s.studentCode||"";
+const box=document.createElement("div");
+box.className="profile-box";
+box.append(title,code);
+
+function addDetail(label,value){
+const item=document.createElement("div");
+item.className="detail";
+const small=document.createElement("span");
+small.textContent=label;
+const content=document.createElement("div");
+content.textContent=value||"Not provided";
+item.append(small,content);
+box.append(item);
+}
+addDetail("Class / Grade",s.className);
+addDetail("Phone number",s.phone);
+addDetail("Email address",s.email);
+addDetail("Parent / Guardian",s.guardianName);
+addDetail("Notes",s.notes);
+
+const edit=document.createElement("button");
+edit.className="primary";
+edit.style.marginTop="18px";
+edit.textContent="Edit Student";
+edit.onclick=()=>openStudentForm(s.id);
+
+box.append(edit);
+$("studentProfile").append(box);
+showPage("studentProfilePage");
+}
+
+$("logoutBtn").addEventListener("click",async()=>{
+if(unsubscribeStudents)unsubscribeStudents();
+await signOut(auth);
+});
+
+onAuthStateChanged(auth,async user=>{
+if(!user){
+currentUser=null;
+instituteId=null;
+if(unsubscribeStudents)unsubscribeStudents();
+$("dashboard").classList.add("hidden");
+$("authScreen").classList.remove("hidden");
+return;
+}
+try{
+await loadDashboard(user);
+}catch(error){
+console.error(error);
+$("dashboard").classList.add("hidden");
+$("authScreen").classList.remove("hidden");
+authMessage(error.message||"Could not load workspace.");
+}
 });
 </script>
 </body>
