@@ -11,6 +11,7 @@
 <style>
 :root{--bg:#09070f;--panel:#15101f;--panel2:#1d162b;--line:#30233f;--purple:#852eff;--red:#ff244c;--text:#f7f3ff;--muted:#a99db9;--green:#31d69a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#281044 0,transparent 35%),var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{width:min(1120px,100%);margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{font:800 25px Outfit,sans-serif;letter-spacing:1px}.brand span{color:var(--purple)}.muted{color:var(--muted)}.small{font-size:12px}.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-card{width:min(460px,100%);background:linear-gradient(145deg,#1b1229,#100c18);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 25px 90px #0008}.auth-head{text-align:center;margin-bottom:22px}.auth-head h1{font:800 30px Outfit;margin:0 0 7px}.auth-head p{color:var(--muted);font-size:13px;margin:0}.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.role{background:#171121;border:1px solid var(--line);border-radius:15px;padding:16px 10px;color:var(--text);text-align:left}.role.active{border-color:var(--purple);background:#28143d;box-shadow:0 0 0 1px #852eff44}.role b{display:block;margin:8px 0 4px}.role span{font-size:11px;color:var(--muted)}.role .ico{font-size:23px}.tabs{display:flex;background:#0c0912;border-radius:12px;padding:4px;margin:15px 0}.tabs button{flex:1;border:0;border-radius:9px;padding:11px;color:var(--muted);background:transparent;font-weight:700}.tabs button.active{background:var(--panel2);color:#fff}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#0d0a14;color:#fff;border-radius:11px;padding:13px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--purple)}.btn{border:0;border-radius:11px;padding:13px 17px;font-weight:800;background:linear-gradient(110deg,#7624e8,#a13cff);color:white}.btn.full{width:100%;margin-top:12px}.btn.secondary{background:#21182e;border:1px solid var(--line)}.btn.danger{background:#431525;border:1px solid #7d233f}.btn:disabled{opacity:.55;cursor:not-allowed}.message{font-size:13px;margin-top:12px;line-height:1.5}.message.error{color:#ff8296}.message.ok{color:var(--green)}.loading{min-height:100vh;display:grid;place-items:center;text-align:center;color:var(--muted)}.spinner{width:30px;height:30px;border:3px solid #39294a;border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 13px}@keyframes spin{to{transform:rotate(360deg)}}.layout{display:grid;grid-template-columns:235px 1fr;gap:20px}.side,.panel,.stat{background:linear-gradient(145deg,#181222,#100d17);border:1px solid var(--line);border-radius:18px}.side{padding:17px;height:max-content;position:sticky;top:15px}.side .nav{display:block;width:100%;text-align:left;padding:12px;border:0;border-radius:10px;background:transparent;color:var(--muted);margin:4px 0;font-weight:700}.side .nav.active,.side .nav:hover{background:#29183d;color:#fff}.main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.welcome h1{font:700 27px Outfit;margin:0 0 5px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{padding:17px}.stat strong{font:800 25px Outfit;display:block;margin-top:6px}.panel{padding:18px;margin-bottom:16px}.panel h2{font:700 19px Outfit;margin:0 0 15px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel-head h2{margin:0}.search{max-width:270px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #2a2035;font-size:12px}th{color:var(--muted);font-weight:700}td{color:#eee}.actions{display:flex;gap:6px}.mini{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#21182e;color:#fff;font-size:11px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.modal-back{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:5}.modal{width:min(520px,100%);max-height:92vh;overflow:auto;background:#171121;border:1px solid var(--line);border-radius:18px;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h2{margin:0;font:700 20px Outfit}.close{border:0;background:#2a2035;color:white;border-radius:9px;padding:8px 11px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.student-card{background:#21182e;border-radius:12px;padding:15px;margin:8px 0}.code{font:700 13px monospace;color:#c9a7ff;word-break:break-all}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#28183c;color:#d5baff;font-size:10px}.divider{height:1px;background:var(--line);margin:15px 0}.info{background:#21182e;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:var(--muted);line-height:1.6}.mobile-menu{display:none}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.module-card{min-width:0;text-align:left;background:#21182e;border:1px solid var(--line);border-radius:13px;padding:15px;color:var(--text);display:flex;flex-direction:column;gap:7px}.module-card:active,.module-card:hover{border-color:var(--purple);background:#28183d}.module-ico{font-size:20px;color:#c9a7ff}.module-card b{font:700 14px Outfit}.module-card span:last-child{font-size:11px;color:var(--muted);line-height:1.4}@media(max-width:760px){.module-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.shell{padding:15px}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:5px;padding:8px}.side .nav{white-space:nowrap;width:auto;margin:0;padding:10px}.stats{grid-template-columns:1fr 1fr}.welcome{align-items:flex-start}.welcome h1{font-size:23px}.panel{padding:14px}.form-grid{grid-template-columns:1fr}.top{margin-bottom:18px}}
 </style>
 </head>
@@ -28,7 +29,7 @@
    <div id="instituteCodeField" class="field hidden"><label>Institute Code</label><input id="instituteCode" autocomplete="off" placeholder="Enter institute code"></div>
    <div id="studentIdField" class="field hidden"><label>Student ID</label><input id="studentId" autocomplete="off" placeholder="Example: CF2026-123456"></div>
    <div id="instituteNameField" class="field"><label>Institute / Coaching Name</label><input id="instituteName" placeholder="Your institute name"></div>
-   <div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+   <div id="teacherEmailField" class="field"><label>Email Address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
    <div class="field"><label>Password</label><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Minimum 6 characters"></div>
    <button class="btn full" id="authSubmit" type="submit">Create Teacher Account</button>
   </form>
@@ -76,46 +77,61 @@ function updateAuthUI(){
  const student=role==="student", reg=mode==="register";
  $("authTitle").textContent=reg?"Create Account":"Welcome Back";
  $("authSub").textContent=student?"Student portal": "Teacher portal";
- $("instituteCodeField").classList.toggle("hidden",!student||!reg);
- $("studentIdField").classList.toggle("hidden",!student||!reg);
+ $("instituteCodeField").classList.toggle("hidden",!student);
+ $("studentIdField").classList.toggle("hidden",!student);
  $("instituteNameField").classList.toggle("hidden",student||!reg);
+ $("teacherEmailField").classList.toggle("hidden",student);
+ $("email").required=!student;
  $("authSubmit").textContent=reg?(student?"Create Student Account":"Create Teacher Account"):(student?"Login as Student":"Login as Teacher");
  $("password").autocomplete=reg?"new-password":"current-password";
 }
 function showAuth(){stopStudentListener();currentUser=null;profile=null;instituteId=null;$("app").classList.add("hidden");$("loading").classList.add("hidden");$("auth").classList.remove("hidden");role="teacher";$("teacherRole").classList.add("active");$("studentRole").classList.remove("active");showMode("register");}
 function stopStudentListener(){if(stopStudents){stopStudents();stopStudents=null;}}
 function friendlyError(e){const c=e?.code||"";if(c.includes("permission-denied"))return "Permission denied. Please check the Firestore rules below.";if(c.includes("email-already-in-use"))return "This email already has an account. Choose Login.";if(c.includes("invalid-credential"))return "Email or password is incorrect.";if(c.includes("weak-password"))return "Password must be at least 6 characters.";return e?.message||"Something went wrong. Please try again.";}
+function studentAuthEmail(code,sid){
+ const cleanCode=String(code).trim().toLowerCase().replace(/[^a-z0-9]/g,"");
+ const cleanId=String(sid).trim().toLowerCase().replace(/[^a-z0-9]/g,"");
+ return `cf.${cleanCode}.${cleanId}@students.classflow.app`;
+}
 $("authForm").addEventListener("submit",async ev=>{
  ev.preventDefault();authFlowBusy=true;const btn=$("authSubmit");btn.disabled=true;msg("Please wait…","ok");
- const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+ const password=$("password").value;
  try{
-  if(mode==="login"){
-   const cred=await signInWithEmailAndPassword(auth,email,password);
-   const snap=await getDoc(doc(db,"users",cred.user.uid));
-   if(!snap.exists()||snap.data().role!==role){await signOut(auth);throw new Error("This account is not registered as a "+role+". Choose the correct portal.");}
-  }else{
-   if(role==="teacher"){
+  if(role==="teacher"){
+   const email=$("email").value.trim().toLowerCase();
+   if(!email)throw new Error("Enter your teacher email address.");
+   if(mode==="login"){
+    const cred=await signInWithEmailAndPassword(auth,email,password);
+    const snap=await getDoc(doc(db,"users",cred.user.uid));
+    if(!snap.exists()||snap.data().role!=="teacher"){await signOut(auth);throw new Error("This account is not registered as a teacher.");}
+   }else{
     const instituteName=$("instituteName").value.trim();if(!instituteName)throw new Error("Enter your institute name.");
     const cred=await createUserWithEmailAndPassword(auth,email,password);
     const instRef=doc(collection(db,"institutes"));const code=instRef.id;
     await setDoc(instRef,{ownerUid:cred.user.uid,name:instituteName,code,createdAt:serverTimestamp()});
     await setDoc(doc(db,"users",cred.user.uid),{role:"teacher",name:instituteName,email,instituteId:instRef.id,createdAt:serverTimestamp()});
+   }
+  }else{
+   const code=$("instituteCode").value.trim(),sid=$("studentId").value.trim();
+   if(!code||!sid)throw new Error("Enter both Institute Code and Student ID.");
+   const studentEmail=studentAuthEmail(code,sid);
+   if(mode==="login"){
+    const cred=await signInWithEmailAndPassword(auth,studentEmail,password);
+    const snap=await getDoc(doc(db,"users",cred.user.uid));
+    if(!snap.exists()||snap.data().role!=="student"){await signOut(auth);throw new Error("Student account not found. Create your account first.");}
    }else{
-    const code=$("instituteCode").value.trim(),sid=$("studentId").value.trim();
-    if(!code||!sid)throw new Error("Enter both Institute Code and Student ID.");
-    const instRef=doc(db,"institutes",code.toLowerCase());let instSnap=await getDoc(instRef);
-    if(!instSnap.exists()){instSnap=await getDoc(doc(db,"institutes",code));}
-    if(!instSnap.exists())throw new Error("Institute Code not found. Check the code shared by your teacher.");
-    const cred=await createUserWithEmailAndPassword(auth,email,password);
+    const cred=await createUserWithEmailAndPassword(auth,studentEmail,password);
     try{
-     // Student records are stored using studentCode as the document ID.
-     // Read one exact document instead of running a collection query during signup.
-     const studentRef=doc(db,"institutes",instSnap.id,"students",sid);
+     let instituteSnap=await getDoc(doc(db,"institutes",code));
+     if(!instituteSnap.exists())instituteSnap=await getDoc(doc(db,"institutes",code.toLowerCase()));
+     if(!instituteSnap.exists())instituteSnap=await getDoc(doc(db,"institutes",code.toUpperCase()));
+     if(!instituteSnap.exists())throw new Error("Institute Code not found. Enter the exact code shared by your teacher.");
+     const instituteKey=instituteSnap.id;
+     const studentRef=doc(db,"institutes",instituteKey,"students",sid);
      const studentSnap=await getDoc(studentRef);
-     if(!studentSnap.exists())throw new Error("Student ID not found. Check the exact Student ID shared by your teacher.");
+     if(!studentSnap.exists())throw new Error("Student ID not found. Check the exact ID and Institute Code shared by your teacher.");
      const sd=studentSnap.data();
-     if(String(sd.email||"").trim().toLowerCase()!==email)throw new Error("The email does not match this Student ID. Ask your teacher to check the student record.");
-     await setDoc(doc(db,"users",cred.user.uid),{role:"student",name:sd.name||"Student",email,instituteId:instSnap.id,studentDocId:studentSnap.id,studentCode:sid,createdAt:serverTimestamp()});
+     await setDoc(doc(db,"users",cred.user.uid),{role:"student",name:sd.name||"Student",instituteId:instituteKey,studentDocId:studentSnap.id,studentCode:sid,createdAt:serverTimestamp()});
     }catch(err){await cred.user.delete();throw err;}
    }
   }
@@ -132,28 +148,35 @@ async function routeUser(user){
   profile=us.data();currentUser=user;role=profile.role;instituteId=profile.instituteId;
   if(!instituteId)throw new Error("Account institute link is missing.");
   $("auth").classList.add("hidden");$("loading").classList.add("hidden");$("app").classList.remove("hidden");
-  $("accountLabel").textContent=profile.email||user.email;
+  $("accountLabel").textContent=role==="student"?`Student ID: ${profile.studentCode||""}`:(profile.email||user.email);
   renderShell();navigate("dashboard");
  }catch(e){console.error(e);await signOut(auth);showAuth();msg(friendlyError(e));}
 }
 onAuthStateChanged(auth,user=>{if(authFlowBusy)return;routeUser(user);});
 function renderShell(){
- const items=role==="teacher"?[["dashboard","Dashboard"],["students","Students"],["subscription","Subscription"]]:[["dashboard","My Dashboard"],["profile","My Profile"],["attendance","Attendance"],["homework","Homework"],["results","Results"],["fees","Fees"]];
+ const items=role==="teacher"?[["dashboard","Dashboard"],["students","Students"],["teachers","Teachers"],["classes","Classes & Batches"],["attendance","Attendance"],["homework","Homework"],["results","Exams & Results"],["fees","Fees"],["reports","Reports"],["subscription","Subscription"]]:[["dashboard","My Dashboard"],["profile","My Profile"],["attendance","Attendance"],["homework","Homework"],["results","Results"],["fees","Fees"]];
  $("sidebar").innerHTML=items.map(([id,label])=>`<button class="nav ${activePage===id?"active":""}" data-page="${id}">${label}</button>`).join("");
  $("sidebar").querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
 }
-function navigate(page){activePage=page;renderShell();$("pageContent").innerHTML="";$("pageTitle").textContent=page==="dashboard"?(role==="teacher"?"Teacher Dashboard":"Student Dashboard"):({students:"Student Management",subscription:"Subscription",profile:"My Profile",attendance:"Attendance",homework:"Homework",results:"Exam Results",fees:"Fees"}[page]||"Dashboard");$("pageSub").textContent=role==="teacher"?(profile.name||"Institute workspace"):"Your learning space";
+function navigate(page){activePage=page;renderShell();$("pageContent").innerHTML="";$("pageTitle").textContent=page==="dashboard"?(role==="teacher"?"Teacher Dashboard":"Student Dashboard"):({students:"Student Management",teachers:"Teacher Management",classes:"Classes & Batches",subscription:"Subscription",profile:"My Profile",attendance:"Attendance",homework:"Homework",results:"Exams & Results",fees:"Fees",reports:"Reports"}[page]||"Dashboard");$("pageSub").textContent=role==="teacher"?(profile.name||"Institute workspace"):"Your learning space";
  if(role==="teacher"){
-  if(page==="dashboard")teacherDashboard();else if(page==="students")studentPage();else if(page==="subscription")subscriptionPage();
+  if(page==="dashboard")teacherDashboard();else if(page==="students")studentPage();else if(page==="subscription")subscriptionPage();else teacherModulePage(page);
  }else studentPageView(page);
 }
 function teacherDashboard(){
- $("pageContent").innerHTML=`<div class="stats"><div class="stat"><span class="muted small">Students</span><strong id="dashStudents">—</strong></div><div class="stat"><span class="muted small">Institute</span><strong style="font-size:17px">${esc(profile.name||"")}</strong></div><div class="stat"><span class="muted small">Plan</span><strong style="font-size:17px">Free</strong></div></div><div class="panel"><h2>Institute access</h2><div class="info">Share this Institute Code with your students. They will also need the Student ID and email address saved in their student record.</div><div class="divider"></div><div class="small muted">INSTITUTE CODE</div><div class="code" id="instituteCodeDisplay">Loading…</div><button class="btn secondary" style="margin-top:12px" id="copyCode">Copy code</button></div><div class="panel"><div class="panel-head"><h2>Quick actions</h2><button class="btn" onclick="navigate('students')">Manage students</button></div><p class="muted small">Add student records with a unique Student ID and the student's email address so they can register in the Student Portal.</p></div>`;
- getDoc(doc(db,"institutes",instituteId)).then(s=>{if(s.exists()){$("instituteCodeDisplay").textContent=s.data().code||s.id.toUpperCase();$("copyCode").onclick=()=>navigator.clipboard?.writeText(s.data().code||s.id.toUpperCase());}});
+ const modules=[["students","Students","Manage student profiles","♙"],["teachers","Teachers","Manage teaching staff","▣"],["classes","Classes & Batches","Organise classes and batches","▦"],["attendance","Attendance","Track daily attendance","✓"],["homework","Homework","Assign and review homework","▤"],["results","Exams & Results","Manage exams and marks","✎"],["fees","Fees","Track fee records and dues","₹"],["reports","Reports","View institute summaries","▥"]];
+ $("pageContent").innerHTML=`<div class="stats"><div class="stat"><span class="muted small">Students</span><strong id="dashStudents">—</strong></div><div class="stat"><span class="muted small">Institute</span><strong style="font-size:17px">${esc(profile.name||"")}</strong></div><div class="stat"><span class="muted small">Plan</span><strong style="font-size:17px">Free</strong></div></div><div class="panel"><h2>Institute access</h2><div class="info">Share this Institute Code and each student's Student ID with them to create their Student Portal account. No student email is required.</div><div class="divider"></div><div class="small muted">INSTITUTE CODE</div><div class="code" id="instituteCodeDisplay">Loading…</div><button class="btn secondary" style="margin-top:12px" id="copyCode">Copy code</button></div><div class="panel"><h2>Management modules</h2><div class="module-grid">${modules.map(([id,name,desc,ico])=>`<button class="module-card" data-module="${id}"><span class="module-ico">${ico}</span><b>${name}</b><span>${desc}</span></button>`).join("")}</div></div>`;
+ $("pageContent").querySelectorAll("[data-module]").forEach(b=>b.onclick=()=>navigate(b.dataset.module));
+ getDoc(doc(db,"institutes",instituteId)).then(s=>{if(s.exists()&&$("instituteCodeDisplay")){$("instituteCodeDisplay").textContent=s.data().code||s.id.toUpperCase();$("copyCode").onclick=()=>navigator.clipboard?.writeText(s.data().code||s.id.toUpperCase());}}).catch(e=>console.error(e));
  const q=query(collection(db,"institutes",instituteId,"students"));getDocs(q).then(s=>{if($("dashStudents"))$("dashStudents").textContent=s.size;}).catch(()=>{});
 }
+function teacherModulePage(page){
+ const info={teachers:["Teachers","Add and manage teachers in your institute."],classes:["Classes & Batches","Create classes, assign teachers and organise batches."],attendance:["Attendance","Record and review daily student attendance."],homework:["Homework","Create homework, set due dates and review submissions."],results:["Exams & Results","Create exams and enter student marks."],fees:["Fees","Manage fee structures, payments and pending dues."],reports:["Reports","Review attendance, academic and fee summaries."]};
+ const [name,desc]=info[page]||["Module",""];
+ $("pageContent").innerHTML=`<div class="panel"><div class="panel-head"><h2>${name}</h2><span class="pill">Module added</span></div><p class="muted">${desc}</p><div class="info">This module is now included in the CLASSFLOW dashboard and navigation. Its data-entry tools and Firestore integration are planned for the next build.</div></div>`;
+}
 function studentPage(){
- $("pageContent").innerHTML=`<div class="panel"><div class="panel-head"><h2>Students</h2><button class="btn" id="addStudent">+ Add Student</button></div><div class="field"><input id="studentSearch" class="search" placeholder="Search name, ID, class or email"></div><div id="studentTable"><div class="empty">Loading students…</div></div><div id="pageNotice" class="message"></div></div>`;
+ $("pageContent").innerHTML=`<div class="panel"><div class="panel-head"><h2>Students</h2><button class="btn" id="addStudent">+ Add Student</button></div><div class="field"><input id="studentSearch" class="search" placeholder="Search name, ID or class"></div><div id="studentTable"><div class="empty">Loading students…</div></div><div id="pageNotice" class="message"></div></div>`;
  $("addStudent").onclick=()=>openStudentForm();
  $("studentSearch").oninput=renderStudentRows;
  stopStudentListener();const q=query(collection(db,"institutes",instituteId,"students"));
@@ -161,27 +184,28 @@ function studentPage(){
 }
 function renderStudentRows(){
  const host=$("studentTable");if(!host)return;const term=($("studentSearch")?.value||"").toLowerCase();
- const rows=students.filter(s=>[s.name,s.studentCode,s.className,s.email,s.phone].some(v=>String(v||"").toLowerCase().includes(term)));
+ const rows=students.filter(s=>[s.name,s.studentCode,s.className,s.phone].some(v=>String(v||"").toLowerCase().includes(term)));
  if(!rows.length){host.innerHTML='<div class="empty">No students found. Add your first student.</div>';return;}
- host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Class</th><th>Email</th><th>Actions</th></tr></thead><tbody>${rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td class="code">${esc(s.studentCode||s.id)}</td><td>${esc(s.className)}</td><td>${esc(s.email)}</td><td><div class="actions"><button class="mini" data-edit="${esc(s.id)}">Edit</button><button class="mini" data-delete="${esc(s.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`;
+ host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Class</th><th>Actions</th></tr></thead><tbody>${rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td class="code">${esc(s.studentCode||s.id)}</td><td>${esc(s.className)}</td><td><div class="actions"><button class="mini" data-edit="${esc(s.id)}">Edit</button><button class="mini" data-delete="${esc(s.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`;
  host.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openStudentForm(b.dataset.edit));
  host.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>removeStudent(b.dataset.delete));
 }
 window.openStudentForm=id=>{
  editingId=id||null;const s=students.find(x=>x.id===id)||{};
- $("modalRoot").innerHTML=`<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h2>${id?"Edit Student":"Add Student"}</h2><button class="close" id="closeModal" type="button">Back to Students</button></div><form id="studentForm"><div class="form-grid"><div class="field"><label>Student Name *</label><input id="sName" required value="${esc(s.name)}"></div><div class="field"><label>Class / Grade</label><input id="sClass" value="${esc(s.className)}"></div><div class="field"><label>Student Email *</label><input id="sEmail" type="email" required value="${esc(s.email)}"></div><div class="field"><label>Phone</label><input id="sPhone" value="${esc(s.phone)}"></div><div class="field"><label>Guardian Name</label><input id="sGuardian" value="${esc(s.guardianName)}"></div></div><div class="field"><label>Notes</label><textarea id="sNotes" rows="3">${esc(s.notes)}</textarea></div><div id="studentFormError" class="message"></div><button class="btn full" id="saveStudent" type="submit">${id?"Save Changes":"Save Student"}</button></form></div></div>`;
+ $("modalRoot").innerHTML=`<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h2>${id?"Edit Student":"Add Student"}</h2><button class="close" id="closeModal" type="button">Back to Students</button></div><form id="studentForm"><div class="form-grid"><div class="field"><label>Student Name *</label><input id="sName" required value="${esc(s.name)}"></div><div class="field"><label>Class / Grade</label><input id="sClass" value="${esc(s.className)}"></div><div class="field"><label>Phone</label><input id="sPhone" value="${esc(s.phone)}"></div><div class="field"><label>Guardian Name</label><input id="sGuardian" value="${esc(s.guardianName)}"></div></div><div class="field"><label>Notes</label><textarea id="sNotes" rows="3">${esc(s.notes)}</textarea></div><div id="studentFormError" class="message"></div><button class="btn full" id="saveStudent" type="submit">${id?"Save Changes":"Save Student"}</button></form></div></div>`;
  $("closeModal").onclick=closeStudentForm;$("modalBack").onclick=e=>{if(e.target.id==="modalBack")closeStudentForm();};
  $("studentForm").onsubmit=saveStudent;
 };
 function closeStudentForm(){editingId=null;$("modalRoot").innerHTML="";if(activePage==="students")renderStudentRows();}
 async function saveStudent(e){
  e.preventDefault();const btn=$("saveStudent"),err=$("studentFormError");btn.disabled=true;err.textContent="Saving…";err.className="message";
- const name=$("sName").value.trim(),email=$("sEmail").value.trim().toLowerCase();
+ const name=$("sName").value.trim();
  try{
-  if(!name||!email)throw new Error("Student name and email are required.");
-  const payload={name,className:$("sClass").value.trim(),email,phone:$("sPhone").value.trim(),guardianName:$("sGuardian").value.trim(),notes:$("sNotes").value.trim(),updatedAt:serverTimestamp()};
+  if(!name)throw new Error("Student name is required.");
+  const studentCode=editingId?(students.find(x=>x.id===editingId)?.studentCode||editingId):("CF"+new Date().getFullYear()+"-"+Math.floor(100000+Math.random()*900000));
+  const payload={name,className:$("sClass").value.trim(),studentCode,authEmail:studentAuthEmail(instituteId,studentCode),phone:$("sPhone").value.trim(),guardianName:$("sGuardian").value.trim(),notes:$("sNotes").value.trim(),updatedAt:serverTimestamp()};
   if(editingId){await updateDoc(doc(db,"institutes",instituteId,"students",editingId),payload);}
-  else{payload.studentCode="CF"+new Date().getFullYear()+"-"+Math.floor(100000+Math.random()*900000);payload.createdAt=serverTimestamp();await setDoc(doc(db,"institutes",instituteId,"students",payload.studentCode),payload);}
+  else{payload.createdAt=serverTimestamp();await setDoc(doc(db,"institutes",instituteId,"students",studentCode),payload);}
   closeStudentForm();appMessage("Student saved successfully.","ok");
  }catch(ex){err.className="message error";err.textContent=friendlyError(ex);}
  finally{if($("saveStudent"))$("saveStudent").disabled=false;}
@@ -193,7 +217,7 @@ async function studentPageView(page){
   const ref=doc(db,"institutes",instituteId,"students",profile.studentDocId);let snap;
   try{snap=await getDoc(ref);}catch(e){host.innerHTML=`<div class="panel message error">${esc(friendlyError(e))}</div>`;return;}
   if(!snap.exists()){host.innerHTML='<div class="panel">Student record not found. Contact your teacher.</div>';return;}
-  const s=snap.data();host.innerHTML=`<div class="panel"><h2>${page==="dashboard"?"Welcome, "+esc(s.name):"My Profile"}</h2><div class="student-card"><div class="small muted">STUDENT ID</div><div class="code">${esc(s.studentCode||profile.studentCode)}</div><div class="divider"></div><b>${esc(s.name)}</b><p class="muted small">Class: ${esc(s.className||"Not assigned")}</p><p class="muted small">Email: ${esc(s.email)}</p></div><div class="info">Your institute: ${esc(instituteId)}. Attendance, homework, results and fees will appear here when those modules are enabled by your institute.</div></div>`;return;
+  const s=snap.data();host.innerHTML=`<div class="panel"><h2>${page==="dashboard"?"Welcome, "+esc(s.name):"My Profile"}</h2><div class="student-card"><div class="small muted">STUDENT ID</div><div class="code">${esc(s.studentCode||profile.studentCode)}</div><div class="divider"></div><b>${esc(s.name)}</b><p class="muted small">Class: ${esc(s.className||"Not assigned")}</p><p class="muted small"></p></div><div class="info">Your institute: ${esc(instituteId)}. Attendance, homework, results and fees will appear here when those modules are enabled by your institute.</div></div>`;return;
  }
  host.innerHTML=`<div class="panel"><h2>${esc(page[0].toUpperCase()+page.slice(1))}</h2><div class="empty">This section will appear when your institute enables the ${esc(page)} module.</div></div>`;
 }
